@@ -56,6 +56,18 @@ class BarPlot:
 
 
     @classmethod
+    def from_csv(cls, file_identifier: str, label: str = None, x_row: int = 0, y_row: int = 1, skip_header: int = 1, 
+                 filetype_identifier: str = "csv", face_color: str = None, edge_color: str = None) -> Self:
+        if not label:
+            label = file_identifier
+        file_data = np.genfromtxt("data/" + file_identifier + "." + filetype_identifier,
+                                  delimiter=",", skip_header=skip_header)
+        x_data = file_data[:, x_row]
+        y_data = file_data[:, y_row]
+        
+        return cls(label, x_data, y_data, face_color=face_color, edge_color=edge_color)
+    
+    @classmethod
     def from_HistFittingContainer(cls, container: HistFittingContainer, width: float = 1) -> Self:
         label = "histogramm data" if container.label == None else container.label
         return cls(label, container.bin_mids, container.heights, width=width)
