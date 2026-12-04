@@ -17,6 +17,7 @@ class ErrorbarPlot:
     """
     
     _uf = np.vectorize(lambda v, e: uf(v, e), otypes=[object])
+    size: float = 3
     
     def __init__(self, label: str, x_data: Iterable[UFloat],
                  y_data: Iterable[UFloat], color: str = None) -> None:
@@ -36,7 +37,7 @@ class ErrorbarPlot:
         ecolor = self.ecolor if self.ecolor else self.color
         plt.errorbar([x.n for x in self.x_data], [y.n for y in self.y_data], ecolor=ecolor,
                      xerr=[x.s for x in self.x_data], yerr=[y.s for y in self.y_data],
-                     fmt='o', color=self.color, label=self.label, capsize=3, markersize=3)
+                     fmt='o', color=self.color, label=self.label, capsize=self.size, markersize=self.size)
     
     def has_no_color(self) -> bool:
         return self.color == None
