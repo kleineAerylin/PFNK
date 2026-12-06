@@ -65,7 +65,9 @@ class BarPlot:
         x_data = file_data[:, x_row]
         y_data = file_data[:, y_row]
         
-        return cls(label, x_data, y_data, face_color=face_color, edge_color=edge_color)
+        width = np.diff(x_data).max()
+        
+        return cls(label, x_data, y_data, face_color=face_color, edge_color=edge_color, width=width)
     
     @classmethod
     def from_HistFittingContainer(cls, container: HistFittingContainer, width: float = 1) -> Self:
