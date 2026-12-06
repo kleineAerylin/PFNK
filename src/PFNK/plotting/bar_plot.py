@@ -22,6 +22,15 @@ class BarPlot:
         self.face_color = face_color
         self.edge_color = edge_color
         self.force_lims = force_lims
+    
+    
+    def __mul__(self, other: float) -> Self:
+        new_height_data = self.height_data * other
+        return self.__class__(self.label, self.x_data, new_height_data, self.width,
+                                   self.face_color, self.edge_color, self.force_lims)
+    
+    def __rmul__(self, other: float) -> Self:
+        return self.__mul__(other)
 
 
     def plot(self) -> None:
